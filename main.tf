@@ -11,5 +11,14 @@ resource "aws_securityhub_organization_configuration" "securityhub_organization_
       configuration_type = organization_configuration.value.configuration_type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
